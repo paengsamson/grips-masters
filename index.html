@@ -5,7 +5,7 @@
 </style></head><body><main>
 <header><div class="pill">Graduate studies · Tokyo</div><h1>GRIPS Study Hub</h1><p class="muted">Deadlines, study tasks, and course reviewers in one place.</p></header>
 <nav aria-label="Sections"><a href="#schedule">Class schedule</a><a href="#tracker">Task tracker</a><a href="#calendar">Calendar</a><a href="#materials">Notes &amp; reviewers</a></nav>
-<p class="note"><strong>Private on this browser:</strong> the page is public, but entries you add stay in this browser. They don’t sync to GitHub, Google Calendar, or other devices. Use Backup to move or save a copy.</p>
+<p class="note"><strong>Private on this browser:</strong> the published Fall II schedule is visible on every device. Tasks and materials you add stay in this browser. They don’t sync to GitHub, Google Calendar, or other devices. Use Backup to move or save a copy.</p>
 <section id="seed" class="panel" hidden><h2>Set up your study hub</h2><p>Add the starter deadline and links from your setup message to this browser only.</p><button class="primary" id="seedAdd">Add starter items</button> <button id="seedSkip">Skip</button></section>
 <p id="status" role="status"></p>
 <section class="panel" id="schedule"><h2>Class schedule</h2><p id="scheduleLabel" class="muted">Weekly timetable · Tokyo time</p><div id="scheduleDays" class="schedule-days"></div><button id="clearSchedule" type="button" hidden>Remove saved timetable</button></section>
@@ -48,6 +48,7 @@ function normalizeSchedule(x){
   const blocks=x.blocks.slice(0,100).filter(b=>b&&Number.isInteger(b.day)&&b.day>=0&&b.day<week.length&&clockTime(b.start)&&clockTime(b.end)&&b.start<b.end&&clean(b.title,160)).map(b=>({day:b.day,start:b.start,end:b.end,title:clean(b.title,160),room:clean(b.room,80),break:b.break===true})).sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
   return blocks.length?{term:clean(x.term,80),blocks}:null;
 }
+const publicSchedule=normalizeSchedule({"term":"Fall Session II · 2026","blocks":[{"day":2,"start":"09:00","end":"10:30","title":"Mathematics for Economic Analysis","room":"Lecture Room D"},{"day":2,"start":"10:40","end":"12:10","title":"Fiscal Reform of Japan","room":"Lecture Room E"},{"day":2,"start":"12:10","end":"13:20","title":"Lunch break","break":true},{"day":2,"start":"13:20","end":"14:50","title":"Introduction to Applied Econometrics","room":"Lecture Room F"},{"day":2,"start":"16:40","end":"18:10","title":"Intermediate Japanese I","room":"Lecture Room J"},{"day":3,"start":"09:00","end":"10:30","title":"Macroeconomics II","room":"Lecture Room J"},{"day":3,"start":"10:40","end":"12:10","title":"Macroeconomics II","room":"Lecture Room J"},{"day":3,"start":"12:10","end":"13:20","title":"Lunch break","break":true},{"day":3,"start":"13:20","end":"14:50","title":"Microeconomics II","room":"Lecture Room D"},{"day":3,"start":"15:00","end":"16:30","title":"Microeconomics II","room":"Lecture Room D"}]});
 let state={tasks:[],materials:[],schedule:null};
 try{const x=JSON.parse(localStorage.getItem(key)||'{}');state={tasks:normalize(x.tasks,'task'),materials:normalize(x.materials,'material'),schedule:normalizeSchedule(x.schedule)}}catch{say('Saved data could not be loaded. Restore from a backup if you have one.')}
 let selected=tokyo(), year=+selected.slice(0,4), month=+selected.slice(5,7)-1, editingTask='',editingMaterial='';
@@ -57,9 +58,9 @@ const save=t=>{try{localStorage.setItem(key,JSON.stringify(state));say(t)}catch{
 const empty=(target,t)=>target.append(el('p',t,'muted'));
 const byDue=(a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.title.localeCompare(b.title);
 function renderSchedule(){
-const grid=$('scheduleDays'), schedule=state.schedule;grid.replaceChildren();
+const grid=$('scheduleDays'), local=state.schedule, schedule=local&&!/^Fall Session II(?: · 2026)?$/.test(local.term)?local:publicSchedule;grid.replaceChildren();
 $('scheduleLabel').textContent=schedule?schedule.term+' · Weekly timetable (JST)':'Weekly timetable · Tokyo time';
-$('clearSchedule').hidden=!schedule;
+$('clearSchedule').hidden=!local;
 if(!schedule){empty(grid,'No timetable saved in this browser. Open your schedule setup link to add one.');return}
 for(let day=0;day<week.length;day++){
 const blocks=schedule.blocks.filter(b=>b.day===day);if(!blocks.length)continue;
