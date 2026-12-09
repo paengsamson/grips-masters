@@ -5,7 +5,7 @@
 </style></head><body><main>
 <header><div class="pill">Graduate studies · Tokyo</div><h1>GRIPS Study Hub</h1><p class="muted">Deadlines, study tasks, and course reviewers in one place.</p></header>
 <nav aria-label="Sections"><a href="#schedule">Class schedule</a><a href="#tracker">Task tracker</a><a href="#calendar">Calendar</a><a href="#materials">Notes &amp; reviewers</a></nav>
-<p class="note"><strong>Private on this browser:</strong> the published Fall II schedule is visible on every device. Tasks and materials you add stay in this browser. They don’t sync to GitHub, Google Calendar, or other devices. Use Backup to move or save a copy.</p>
+<p class="note"><strong>Private on this browser:</strong> the published Fall II schedule and built-in course reviewers are visible on every device. Tasks and materials you add stay in this browser. They don’t sync to GitHub, Google Calendar, or other devices. Use Backup to move or save a copy.</p>
 <section id="seed" class="panel" hidden><h2>Set up your study hub</h2><p>Add the starter deadline and links from your setup message to this browser only.</p><button class="primary" id="seedAdd">Add starter items</button> <button id="seedSkip">Skip</button></section>
 <p id="status" role="status"></p>
 <section class="panel" id="schedule"><h2>Class schedule</h2><p id="scheduleLabel" class="muted">Weekly timetable · Tokyo time</p><div id="scheduleDays" class="schedule-days"></div><button id="clearSchedule" type="button" hidden>Remove saved timetable</button></section>
@@ -19,6 +19,7 @@
 <section class="panel" id="calendar"><h2>Calendar</h2><div class="row"><button id="prev" aria-label="Previous month">‹</button><strong id="month"></strong><button id="next" aria-label="Next month">›</button><button id="today">Today</button></div><div id="grid" class="cal"></div><h3 id="dayLabel"></h3><div id="dayTasks"></div><button type="button" id="addForDay" style="margin-top:.6rem">Add task for this date</button></section></div>
 <section class="panel" id="materials"><h2>Notes &amp; reviewers</h2>
 <article class="item"><strong>Macroeconomics I · Interactive review deck</strong><p class="muted">8 modules, worked examples, and practice questions.</p><a href="./macroeconomics-1/">Open existing deck →</a></article>
+<article class="item"><strong>Intermediate Japanese I · Class notes &amp; reviewers</strong><p class="muted">Dated grammar lessons, verb conjugation, furigana, romaji, and quick review.</p><a href="./intermediate-japanese-1/">Open Japanese notes →</a></article>
 <form id="materialForm"><div class="fields">
 <label class="field">Title <input name="title" maxlength="160" required placeholder="e.g. Micro II uncertainty reviewer"></label>
 <label class="field">Course <select name="course" class="courses"></select></label>
