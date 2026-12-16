@@ -25,36 +25,35 @@ a:not(nav a){text-underline-offset:3px}.panel{box-shadow:0 2px 10px #00000012}.p
 .day-event-done{opacity:.7}
 .storage-note{color:var(--muted);font-size:.72rem;line-height:1.5;margin:0 .2rem .7rem}
 .storage-note strong{font-weight:600}
+
+/* Calendar-first layout; content-driven library, no empty subject folders. */
+main{max-width:1280px}.dashboard-top,.dashboard-bottom{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.dashboard-top .panel,.dashboard-bottom .panel{height:auto;margin:0}.dashboard-top .panel{min-height:0}.dashboard-top{align-items:stretch}.dashboard-bottom #schedule{min-width:0}.dashboard-bottom #materials{min-width:0}h2,.section-summary{font-size:1.18rem;font-weight:650;line-height:1.3}.section-summary{margin:0 0 .55rem}.cal{gap:5px}.date{min-height:54px;font-size:.92rem}.cal>span{font-size:.78rem}.date small{font-size:.7rem}.day-event{padding:10px 13px}.day-event strong{font-size:.92rem}#dayLabel{font-size:1rem;margin-top:.65rem}.upcoming{margin-top:.85rem}.upcoming h3{font-size:.95rem}.task-grid{display:grid;grid-template-columns:1fr;gap:7px;max-height:530px;overflow-y:auto;padding:2px 6px 2px 1px;scrollbar-color:#555 var(--panel)}.task-card{padding:9px 10px;background:#292929;border:1px solid #444;border-left:3px solid var(--course-color);border-radius:7px}.task-card .row{flex-wrap:nowrap}.task-card .actions{gap:3px}.task-card .actions button{font-size:.67rem;padding:2px 5px}.task-card label{font-size:.82rem;line-height:1.4}.task-card .task-meta{margin-left:23px;font-size:.74rem}.task-card .task-notes{margin-left:23px}.task-form-wrap{margin:.5rem 0}.add-summary{display:inline-block;background:#dedede;color:#181818!important;border-radius:6px;padding:5px 10px;font-size:.79rem;font-weight:600;cursor:pointer}.add-summary:hover{background:#f2f2f2}.library-intro{font-size:.8rem}.library-term{margin:.7rem 0 1rem}.library-term-label{font-size:.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}.library-card{background:#292929;border:1px solid #444;border-top:3px solid var(--course-color);border-radius:8px;min-width:0;overflow-wrap:anywhere}.library-card summary{padding:10px 12px;font-size:.85rem;color:var(--ink)}.library-card summary strong{font-weight:600}.library-card summary small{display:block;margin:.2rem 0 0 1rem;font-size:.72rem}.library-resource{padding:9px 12px;border-top:1px solid var(--line);font-size:.8rem}.library-resource a{color:var(--ink);font-weight:600}.library-resource p{font-size:.75rem;color:var(--muted);margin:.35rem 0;white-space:pre-wrap}.library-resource .actions button{font-size:.7rem;padding:2px 6px}.material-form-wrap{margin-top:12px}.material-form-wrap form{margin-top:.65rem}.schedule-grid{grid-template-columns:35px repeat(var(--days),minmax(116px,1fr));min-width:calc(35px + var(--days)*122px);column-gap:5px}.schedule-block{font-size:.69rem;padding:2px 4px}.schedule-meta{gap:1px 3px}.schedule-room,.schedule-time{font-size:.60rem}.schedule-heading{font-size:.75rem}.schedule-tick{font-size:.63rem}#scheduleLabel{font-size:.73rem}.schedule-break,.schedule-free{font-size:.65rem}
+@media(max-width:850px){.dashboard-top,.dashboard-bottom{grid-template-columns:1fr;align-items:start}.dashboard-bottom #schedule{grid-row:1}.dashboard-top .panel,.dashboard-bottom .panel{margin:0}.task-grid{max-height:470px}.date{min-height:44px}}@media(max-width:420px){.library-grid{grid-template-columns:1fr}.task-card .actions{flex-direction:column;align-items:stretch}}
 </style></head><body><main>
 <header><div class="pill">Graduate studies · Tokyo</div><h1>GRIPS Study Hub</h1><p class="muted">Deadlines, study tasks, and course reviewers in one place.</p></header>
-<nav aria-label="Sections"><a href="#schedule">Class schedule</a><a href="#tracker">Task tracker</a><a href="#calendar">Calendar</a><a href="#materials">Notes &amp; reviewers</a></nav>
+<nav aria-label="Sections"><a href="#calendar">Calendar</a><a href="#tracker">Task tracker</a><a href="#materials">Study Library</a><a href="#schedule">Class schedule</a></nav>
 <section id="seed" class="panel" hidden><h2>Set up your study hub</h2><p>Add the starter deadline and links from your setup message to this browser only.</p><button class="primary" id="seedAdd">Add starter items</button> <button id="seedSkip">Skip</button></section>
 <p id="status" role="status"></p>
-<div class="dashboard-top"><section class="panel" id="schedule"><h2>Class schedule</h2><p id="scheduleLabel" class="muted">Weekly timetable · Tokyo time</p><div id="scheduleDays" class="schedule-days"></div><button id="clearSchedule" type="button" hidden>Remove saved timetable</button></section>
-<section class="panel" id="calendar"><h2>Calendar</h2><div class="row"><button id="prev" aria-label="Previous month">‹</button><strong id="month"></strong><button id="next" aria-label="Next month">›</button><button id="today">Today</button></div><div id="grid" class="cal"></div><p class="calendar-key"><span class="exam">Pink outline: exam</span> · <span class="presentation">Gold outline: presentation</span></p><h3 id="dayLabel"></h3><div id="dayTasks"></div><button type="button" id="addForDay" style="margin-top:.6rem">Add task for this date</button><div class="upcoming"><h3>Next up</h3><div id="upcoming"></div></div></section></div>
-<section class="panel" id="tracker"><h2>Task tracker</h2>
-<details class="task-form-wrap" id="taskFormWrap"><summary>Add a task / event</summary><form id="taskForm"><div class="fields">
+<div class="dashboard-top"><section class="panel" id="calendar"><h2>Calendar</h2><div class="row"><button id="prev" aria-label="Previous month">‹</button><strong id="month"></strong><button id="next" aria-label="Next month">›</button><button id="today">Today</button></div><div id="grid" class="cal"></div><p class="calendar-key"><span class="exam">Pink outline: exam</span> · <span class="presentation">Gold outline: presentation</span></p><h3 id="dayLabel"></h3><div id="dayTasks"></div><button type="button" id="addForDay" style="margin-top:.6rem">Add task for this date</button><div class="upcoming"><h3>Next up</h3><div id="upcoming"></div></div></section><section class="panel" id="tracker"><h2>Task tracker</h2>
+<details class="task-form-wrap" id="taskFormWrap"><summary class="add-summary">+ Add task / event</summary><form id="taskForm"><div class="fields">
 <label class="field wide">Task <input name="title" maxlength="160" required placeholder="e.g. Finish econometrics problem set"></label>
 <label class="field">Course <select name="course" class="courses"></select></label>
 <label class="field">Due / event date (JST) <input name="due" type="date"></label><label class="field">Time (JST) <input name="time" type="time"></label><label class="field">Type <select name="type"><option>Homework</option><option>Exam</option><option>Presentation</option><option>Term Paper</option><option>Other</option></select></label><label class="field wide">Notes / requirements (optional)<textarea name="note" maxlength="2000" rows="2" placeholder="Formatting, instructions, or reminders"></textarea></label></div>
 <button class="primary" id="taskSave">Add task</button> <button type="button" id="taskCancel" hidden>Cancel edit</button></form></details>
-<div class="row" style="margin:.9rem 0 .45rem"><label>Show <select id="taskFilter"><option value="open">Open</option><option value="all">All</option><option value="done">Done</option></select></label><small id="count"></small></div><div id="tasks" class="task-grid"></div></section>
+<div class="row" style="margin:.9rem 0 .45rem"><label>Show <select id="taskFilter"><option value="open">Open</option><option value="all">All</option><option value="done">Done</option></select></label><label>Type <select id="taskTypeFilter"><option value="">All types</option><option>Homework</option><option>Exam</option><option>Presentation</option><option>Term Paper</option><option>Other</option></select></label><small id="count"></small></div><div id="tasks" class="task-grid" tabindex="0" aria-label="Scrollable task list"></div></section></div>
+<div class="dashboard-bottom"><section class="panel" id="materials"><h2>Study Library</h2><p class="muted library-intro">Notes, reviewers and study resources by subject.</p><div id="resourceList"></div>
 
-<section class="panel" id="materials"><h2>Notes &amp; reviewers</h2>
-<article class="item"><strong>Macroeconomics I · Interactive review deck</strong><p class="muted">8 modules, worked examples, and practice questions.</p><a href="./macroeconomics-1/">Open existing deck →</a></article>
-<article class="item"><strong>Intermediate Japanese I · Class notes &amp; reviewers</strong><p class="muted">Dated grammar lessons, verb conjugation, furigana, romaji, and quick review.</p><a href="./intermediate-japanese-1/">Open Japanese notes →</a></article>
-<form id="materialForm"><div class="fields">
+<details id="materialFormWrap" class="material-form-wrap"><summary class="add-summary">+ Add study material</summary><form id="materialForm"><div class="fields">
 <label class="field">Title <input name="title" maxlength="160" required placeholder="e.g. Micro II uncertainty reviewer"></label>
 <label class="field">Course <select name="course" class="courses"></select></label>
 <label class="field wide">Link (optional) <input type="url" name="url" maxlength="1500" placeholder="https://…"></label>
 <label class="field wide">Notes (optional) <textarea name="note" maxlength="10000" rows="2" placeholder="Paste a summary or add a study note"></textarea></label></div>
-<button class="primary" id="materialSave">Save material</button> <button type="button" id="materialCancel" hidden>Cancel edit</button></form>
-<div class="row" style="margin:1rem 0 .5rem"><label>Filter by course <select id="materialFilter" class="courses"></select></label></div><div id="resourceList"></div></section>
+<button class="primary" id="materialSave">Save material</button> <button type="button" id="materialCancel" hidden>Cancel edit</button></form></details></section><section class="panel" id="schedule"><details id="scheduleDisclosure" open><summary class="section-summary">Class schedule</summary><p id="scheduleLabel" class="muted">Weekly timetable · Tokyo time</p><div id="scheduleDays" class="schedule-days"></div><button id="clearSchedule" type="button" hidden>Remove saved timetable</button></details></section></div>
 <footer><details class="panel"><summary>Backup &amp; restore</summary><p class="muted">Backups can contain private tasks and links. Keep them somewhere private. Import merges personal entries and restores the published task status from your backup.</p><button id="backup">Download backup</button> <label class="field" style="margin-top:.6rem">Import backup <input id="restore" type="file" accept=".json,application/json"></label></details><p class="storage-note"><strong>Browser storage:</strong> the published Fall II schedule, homework, presentation, finals and built-in reviewers are visible on every device. Task edits, completion status and materials you add stay in this browser. They don’t sync to GitHub, Google Calendar, or other devices. Use Backup to move or save a copy.</p></footer>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id), key='grips-study-hub-v1';
-const courses=['General','Mathematics for Economics','Microeconomics I','Microeconomics II','Macroeconomics I','Macroeconomics II','Applied Econometrics','Data Science','Public Finance','Fiscal Reform of Japan','Policy Paper','Other'];
+const courses=['General','Mathematics for Economics','Microeconomics I','Microeconomics II','Macroeconomics I','Macroeconomics II','Applied Econometrics','Data Science','Public Finance','Fiscal Reform of Japan','Intermediate Japanese I','Policy Paper','Other'];
 const tz='Asia/Tokyo', tokyo=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:tz}).format(new Date());
 const pretty=(s,options)=>new Intl.DateTimeFormat('en',{timeZone:'UTC',...options}).format(new Date(s+'T12:00:00Z'));
 const pad=n=>String(n).padStart(2,'0'), date=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
@@ -67,6 +66,13 @@ const say=t=>$('status').textContent=t;
 const normalize=(items,kind)=>(Array.isArray(items)?items:[]).slice(0,3000).filter(x=>x&&clean(x.title,160)).map(x=>({id:clean(x.id,100)||uid(), title:clean(x.title,160),course:courses.includes(x.course)?x.course:'Other',...(kind==='task'?{due:validDate(x.due)?x.due:'',time:clockTime(x.time)?x.time:'',type:['Homework','Exam','Presentation','Term Paper','Other'].includes(x.type)?x.type:'Other',note:clean(x.note,2000),done:x.done===true}:{url:safeUrl(clean(x.url,1500)),note:clean(x.note,10000)})}));
 const courseColors=new Map([['Mathematics for Economic Analysis','#a9c0da'],['Mathematics for Economics','#a9c0da'],['Fiscal Reform of Japan','#d9b473'],['Introduction to Applied Econometrics','#a6c4ab'],['Applied Econometrics','#a6c4ab'],['Intermediate Japanese I','#bba9d5'],['Macroeconomics II','#d5a0a0'],['Microeconomics II','#94c6c3'],['Policy Paper','#c9ca91']]);
 const courseColor=course=>courseColors.get(course)||'#a8a8a8';
+const shortCourse=new Map([['Mathematics for Economic Analysis','Mathematics'],['Introduction to Applied Econometrics','Econometrics'],['Fiscal Reform of Japan','Fiscal Reform'],['Intermediate Japanese I','Japanese I'],['Macroeconomics II','Macro II'],['Microeconomics II','Micro II']]);
+const builtinMaterials=[
+{course:'Intermediate Japanese I',title:'Class notes & reviewers',note:'Dated grammar lessons, verb conjugation, furigana, romaji and quick review.',url:'./intermediate-japanese-1/',term:'Fall Session II'},
+{course:'Macroeconomics I',title:'Interactive review deck',note:'8 modules, worked examples and practice questions.',url:'./macroeconomics-1/',term:'Fall Session I'}
+];
+const expandedLibrary=new Set();
+const courseTerm=c=>['Mathematics for Economics','Fiscal Reform of Japan','Applied Econometrics','Intermediate Japanese I','Macroeconomics II','Microeconomics II'].includes(c)?'Fall Session II':['Macroeconomics I','Microeconomics I','Data Science'].includes(c)?'Fall Session I':c==='Policy Paper'?'Research & Policy Paper':'Other study materials';
 const week=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const clockTime=s=>typeof s==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s);
 function normalizeSchedule(x){
@@ -105,7 +111,7 @@ if(!schedule){empty(target,'No timetable saved in this browser. Open your schedu
 const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3)), clock=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const days=week.map((name,day)=>({name,blocks:schedule.blocks.filter(b=>b.day===day)})).filter(d=>d.blocks.length);
 const start=Math.min(...schedule.blocks.map(b=>minutes(b.start))), end=Math.max(...schedule.blocks.map(b=>minutes(b.end)));
-const scale=.69, height=(end-start)*scale;
+const scale=.56, height=(end-start)*scale;
 
 const legend=el('div','','schedule-legend');
 for(const [label,cls] of [['Class',''],['Scheduled break','legend-break'],['Vacant period','legend-free']]){const item=el('span'),swatch=el('i','',''+cls);swatch.setAttribute('aria-hidden','true');item.append(swatch,document.createTextNode(label));legend.append(item)}
@@ -122,7 +128,7 @@ const add=(a,z,title,room,kind)=>{
 const card=el('div','','schedule-block'+(kind==='break'?' schedule-break':kind==='free'?' schedule-free':''));
 card.style.top=((a-start)*scale+1)+'px';card.style.height=Math.max(1,(z-a)*scale-2)+'px';
 if(kind==='class')card.style.setProperty('--course-color',courseColor(title));
-const meta=el('div','','schedule-meta');meta.append(el('span',clock(a)+' – '+clock(z),'schedule-time'));if(room)meta.append(el('small',room.replace('Lecture Room ','Room '),'schedule-room'));card.append(meta,el(kind==='class'?'strong':'span',title));card.title=title+(room?' · '+room:'')+' · '+clock(a)+' – '+clock(z);
+const meta=el('div','','schedule-meta');meta.append(el('span',clock(a)+' – '+clock(z),'schedule-time'));if(room)meta.append(el('small',room.replace('Lecture Room ','Room '),'schedule-room'));card.append(meta,el(kind==='class'?'strong':'span',kind==='class'?(shortCourse.get(title)||title):title));card.title=title+(room?' · '+room:'')+' · '+clock(a)+' – '+clock(z);
 card.setAttribute('aria-label',clock(a)+' to '+clock(z)+', '+title+(room?', '+room:''));track.append(card);
 };
 let cursor=start;for(const b of day.blocks){const a=minutes(b.start),z=minutes(b.end);if(a-cursor>=40)add(cursor,a,'Vacant period · '+(a-cursor)+' min','','free');add(a,z,b.title,b.room,b.break?'break':'class');cursor=Math.max(cursor,z)}
@@ -134,9 +140,9 @@ function render(){
 renderSchedule();
 const today=tokyo(), all=[...state.tasks].sort(byDue), open=all.filter(x=>!x.done);
 $('count').textContent=open.length+' open · '+open.filter(overdue).length+' overdue';
-const items=$('tasks');items.replaceChildren();let f=$('taskFilter').value, filtered=all.filter(x=>f==='all'||x.done===(f==='done'));
+const items=$('tasks'), taskScroll=items.scrollTop;items.replaceChildren();let f=$('taskFilter').value, tf=$('taskTypeFilter').value, filtered=all.filter(x=>(f==='all'||x.done===(f==='done'))&&(!tf||x.type===tf));
 if(!filtered.length)empty(items,'No tasks in this view.');
-for(const x of filtered){const item=el('article','','item'), top=el('div','','row'), label=el('label'), check=el('input');check.type='checkbox';check.checked=x.done;check.onchange=()=>{x.done=check.checked;save(x.done?'Task completed.':'Task reopened.')};label.append(check,el('span',x.title,x.done?'done':''));const controls=el('div','','actions');controls.append(button('Edit',()=>editTask(x)),button('Remove',()=>{if(confirm('Remove this task?')){state.tasks=state.tasks.filter(y=>y.id!==x.id);if(editingTask===x.id)resetTask();save('Task removed.')}}));top.append(label,controls);const meta=el('div','','task-meta');meta.append(el('span',x.type||'Other','task-type '+(x.type||'Other').toLowerCase()),el('small',dueLabel(x)+(!x.done&&overdue(x)?' · Overdue':''),!x.done&&overdue(x)?'task-overdue':''));item.append(top,meta);if(x.note)item.append(el('p',x.note,'task-notes'));items.append(item)}
+for(const x of filtered){const item=el('article','','item task-card'), top=el('div','','row'), label=el('label'), check=el('input');item.style.setProperty('--course-color',courseColor(x.course));check.type='checkbox';check.checked=x.done;check.onchange=()=>{x.done=check.checked;save(x.done?'Task completed.':'Task reopened.')};label.append(check,el('span',x.title,x.done?'done':''));const controls=el('div','','actions');controls.append(button('Edit',()=>editTask(x)),button('Remove',()=>{if(confirm('Remove this task?')){state.tasks=state.tasks.filter(y=>y.id!==x.id);if(editingTask===x.id)resetTask();save('Task removed.')}}));top.append(label,controls);const meta=el('div','','task-meta');meta.append(el('span',x.type||'Other','task-type '+(x.type||'Other').toLowerCase()),el('small',dueLabel(x)+(!x.done&&overdue(x)?' · Overdue':''),!x.done&&overdue(x)?'task-overdue':''));item.append(top,meta);if(x.note)item.append(el('p',x.note,'task-notes'));items.append(item)}items.scrollTop=taskScroll;
 const grid=$('grid');grid.replaceChildren();$('month').textContent=pretty(date(year,month,1),{month:'long',year:'numeric'});
 for(const d of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])grid.append(el('span',d,'muted'));
 const blanks=new Date(Date.UTC(year,month,1)).getUTCDay(), days=new Date(Date.UTC(year,month+1,0)).getUTCDate();
@@ -155,22 +161,39 @@ if(x.note)card.append(el('p',x.note,'day-event-note'));
 daily.append(card);
 }
 const upcoming=$('upcoming');upcoming.replaceChildren();const next=open.filter(x=>x.due&&!overdue(x)).slice(0,3);if(!next.length)empty(upcoming,'No upcoming dated tasks.');for(const x of next){const p=el('p');p.append(el('strong',x.title),el('small',dueLabel(x)));upcoming.append(p)}
-const res=$('resourceList');res.replaceChildren();const cf=$('materialFilter').value;
-const list=state.materials.filter(x=>!cf||x.course===cf).sort((a,b)=>a.course.localeCompare(b.course)||a.title.localeCompare(b.title));
-if(!list.length)empty(res,'No saved materials in this view.');
-for(const x of list){const a=el('article','','item'), title=x.url?el('a',x.title):el('strong',x.title);if(x.url){title.href=x.url;title.target='_blank';title.rel='noopener noreferrer'}a.append(el('small',x.course),el('br'),title);if(x.note)a.append(el('p',x.note));const controls=el('div','','actions');controls.append(button('Edit',()=>editMaterial(x)),button('Remove',()=>{if(confirm('Remove this material?')){state.materials=state.materials.filter(y=>y.id!==x.id);if(editingMaterial===x.id)resetMaterial();save('Material removed.')}}));a.append(controls);res.append(a)}
+renderLibrary();
+}
+function renderLibrary(){
+const res=$('resourceList');res.replaceChildren();
+const groups=new Map();
+for(const x of builtinMaterials){if(!groups.has(x.course))groups.set(x.course,[]);groups.get(x.course).push({...x,builtin:true})}
+for(const x of state.materials){if(!groups.has(x.course))groups.set(x.course,[]);groups.get(x.course).push(x)}
+for(const term of ['Fall Session II','Fall Session I','Research & Policy Paper','Other study materials']){
+const group=[...groups.entries()].filter(([c])=>courseTerm(c)===term).sort((a,b)=>a[0].localeCompare(b[0]));if(!group.length)continue;
+const section=el('section','','library-term');section.append(el('h3',term,'library-term-label'));
+const cards=el('div','','library-grid');
+for(const [course,entries] of group){
+const card=el('details','','library-card');card.style.setProperty('--course-color',courseColor(course));card.open=expandedLibrary.has(course);
+card.ontoggle=()=>{if(card.open)expandedLibrary.add(course);else expandedLibrary.delete(course)};
+const heading=el('summary'), name=el('strong',course);heading.append(name,el('small',entries.length+' '+(entries.length===1?'resource':'resources')));card.append(heading);
+for(const x of entries){const resource=el('article','','library-resource'), title=x.url?el('a',x.title):el('strong',x.title);if(x.url){title.href=x.url;if(!x.builtin){title.target='_blank';title.rel='noopener noreferrer'}}resource.append(title);if(x.note)resource.append(el('p',x.note));if(!x.builtin){const controls=el('div','','actions');controls.append(button('Edit',()=>editMaterial(x)),button('Remove',()=>{if(confirm('Remove this material?')){state.materials=state.materials.filter(y=>y.id!==x.id);if(editingMaterial===x.id)resetMaterial();save('Material removed.')}}));resource.append(controls)}card.append(resource)}
+cards.append(card);
+}
+section.append(cards);res.append(section);
+}
+
 }
 function resetTask(){editingTask='';$('taskForm').reset();$('taskSave').textContent='Add task';$('taskCancel').hidden=true}
 function resetMaterial(){editingMaterial='';$('materialForm').reset();$('materialSave').textContent='Save material';$('materialCancel').hidden=true}
 function editTask(x){editingTask=x.id;let e=$('taskForm').elements;e.title.value=x.title;e.course.value=x.course;e.due.value=x.due;e.time.value=x.time||'';e.type.value=x.type||'Other';e.note.value=x.note||'';$('taskFormWrap').open=true;$('taskSave').textContent='Save changes';$('taskCancel').hidden=false;e.title.focus()}
-function editMaterial(x){editingMaterial=x.id;let e=$('materialForm').elements;e.title.value=x.title;e.course.value=x.course;e.url.value=x.url;e.note.value=x.note;$('materialSave').textContent='Save changes';$('materialCancel').hidden=false;e.title.focus()}
+function editMaterial(x){editingMaterial=x.id;let e=$('materialForm').elements;e.title.value=x.title;e.course.value=x.course;e.url.value=x.url;e.note.value=x.note;$('materialFormWrap').open=true;$('materialSave').textContent='Save changes';$('materialCancel').hidden=false;e.title.focus()}
 $('taskCancel').onclick=resetTask;$('materialCancel').onclick=resetMaterial;
 $('taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target), o=state.tasks.find(x=>x.id===editingTask),title=clean(f.get('title'),160);if(!title)return say('Enter a task title.');const x={id:o?.id||uid(),title,course:f.get('course'),due:validDate(f.get('due'))?f.get('due'):'',time:clockTime(f.get('time'))?f.get('time'):'',type:['Homework','Exam','Presentation','Term Paper','Other'].includes(f.get('type'))?f.get('type'):'Other',note:clean(f.get('note'),2000),done:o?.done||false};state.tasks=o?state.tasks.map(y=>y.id===o.id?x:y):[...state.tasks,x];if(x.due){selected=x.due;year=+selected.slice(0,4);month=+selected.slice(5,7)-1}resetTask();save(o?'Task updated.':'Task added.')};
-$('materialForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),o=state.materials.find(x=>x.id===editingMaterial),title=clean(f.get('title'),160),raw=clean(f.get('url'),1500),url=safeUrl(raw);if(!title)return say('Enter a material title.');if(raw&&!url)return say('Use an http or https link.');const x={id:o?.id||uid(),title,course:f.get('course'),url,note:clean(f.get('note'),10000)};state.materials=o?state.materials.map(y=>y.id===o.id?x:y):[...state.materials,x];resetMaterial();save(o?'Material updated.':'Material saved.')};
+$('materialForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),o=state.materials.find(x=>x.id===editingMaterial),title=clean(f.get('title'),160),raw=clean(f.get('url'),1500),url=safeUrl(raw);if(!title)return say('Enter a material title.');if(raw&&!url)return say('Use an http or https link.');const x={id:o?.id||uid(),title,course:f.get('course'),url,note:clean(f.get('note'),10000)};state.materials=o?state.materials.map(y=>y.id===o.id?x:y):[...state.materials,x];expandedLibrary.add(x.course);resetMaterial();$('materialFormWrap').open=false;save(o?'Material updated.':'Material saved.')};
 function jump(n){const d=new Date(Date.UTC(year,month+n,1));year=d.getUTCFullYear();month=d.getUTCMonth();selected=date(year,month,1);render()}
 $('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);$('today').onclick=()=>{selected=tokyo();year=+selected.slice(0,4);month=+selected.slice(5,7)-1;render()};$('addForDay').onclick=()=>{resetTask();$('taskFormWrap').open=true;$('taskForm').elements.due.value=selected;$('taskForm').elements.title.focus()};
 $('clearSchedule').onclick=()=>{if(confirm('Remove this timetable from this browser?')){state.schedule=null;save('Timetable removed.')}};
-$('taskFilter').onchange=render;$('materialFilter').onchange=render;
+$('taskFilter').onchange=render;$('taskTypeFilter').onchange=render;
 $('backup').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='grips-backup-'+tokyo()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function merge(x){for(const [field,kind] of [['tasks','task'],['materials','material']]){const ids=new Set(state[field].map(y=>y.id));for(const y of normalize(x[field],kind))if(!ids.has(y.id)){state[field].push(y);ids.add(y.id)}}}
 $('restore').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5e6)throw Error();const x=JSON.parse(await file.text());if(x.version!==1||!Array.isArray(x.tasks)||!Array.isArray(x.materials))throw Error();merge(x);if(Array.isArray(x.publishedSeen)){const restored=new Set(x.publishedSeen);const incoming=normalize(x.tasks,'task');state.tasks=state.tasks.filter(t=>!restored.has(t.id));state.tasks.push(...incoming.filter(t=>restored.has(t.id)));state.publishedSeen=[...new Set([...state.publishedSeen,...x.publishedSeen.filter(id=>typeof id==='string')])];}if(!state.schedule)state.schedule=normalizeSchedule(x.schedule);save('Backup imported.')}catch{say('Could not import that file. Choose a GRIPS Hub backup.')}finally{e.target.value=''}};
