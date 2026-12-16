@@ -36,6 +36,7 @@ main{max-width:1280px}.dashboard-top,.dashboard-bottom{display:grid;grid-templat
 /* Task tracker: direct filters, prominent deadlines and compact action disclosure. */
 .tracker-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.tracker-heading h2{margin:0}.tracker-add{font-size:.79rem;white-space:nowrap;padding:5px 10px}.task-form-wrap[hidden]{display:none}.task-form-wrap:not([hidden]){padding:10px;border:1px solid var(--line);border-radius:7px;background:#242424;margin:0 0 12px}.tracker-filters{display:grid;gap:8px;margin:0 0 11px}.status-filter-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.status-filter-row #count{font-size:.72rem}.status-filters{display:inline-flex;border:1px solid #4a4a4a;border-radius:7px;background:#181818;padding:2px;gap:2px}.status-filters button{border:0;background:transparent;color:var(--muted);font-size:.75rem;border-radius:5px;padding:4px 10px}.status-filters button[aria-pressed=true]{background:#474747;color:var(--ink);font-weight:600}.type-filters{display:flex;flex-wrap:wrap;gap:5px}.type-filters button{background:transparent;border:1px solid #4d4d4d;border-radius:6px;color:var(--muted);font-size:.69rem;padding:4px 8px;line-height:1.35}.type-filters button[aria-pressed=true]{color:#181818;background:#dedede;border-color:#dedede;font-weight:600}.task-card{padding:10px 11px}.task-card .task-top{align-items:flex-start;gap:7px}.task-card label{font-size:.85rem;line-height:1.35;font-weight:550;align-items:flex-start}.task-card label input{margin:3px 0 0;flex-shrink:0}.task-card .task-deadline-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin:6px 0 0 21px}.task-deadline{color:var(--course-color);font-size:.81rem;font-weight:650;line-height:1.4;font-variant-numeric:tabular-nums}.task-countdown{font-size:.72rem;color:var(--muted);white-space:nowrap}.task-countdown.soon{color:#e6bd76;font-weight:600}.task-countdown.late{color:#ffb4b4;font-weight:600}.task-countdown.complete{color:var(--sage)}.task-completed .task-deadline{color:var(--muted)}.task-menu{flex-shrink:0;min-width:27px;text-align:right}.task-menu summary{list-style:none;border-radius:5px;width:27px;height:23px;line-height:19px;text-align:center;font-size:1.2rem;color:var(--muted);cursor:pointer}.task-menu summary::-webkit-details-marker{display:none}.task-menu summary:hover,.task-menu[open] summary{background:#414141;color:var(--ink)}.task-menu summary:focus-visible{outline:2px solid var(--accent)}.task-menu-actions{display:grid;gap:4px;margin-top:5px;padding:4px;background:#202020;border:1px solid var(--line);border-radius:6px;min-width:72px}.task-menu-actions button{font-size:.73rem;padding:4px 8px;text-align:left}.task-menu-actions button:last-child{color:#ffb4b4}.task-card .task-notes{margin-left:21px}
 .calendar-add{margin-top:.6rem;white-space:normal}
+.schedule-terms{margin:.15rem 0 .65rem;flex-wrap:wrap}.schedule-terms button{padding:5px 11px}.schedule-terms+#scheduleLabel{margin-bottom:.4rem}#scheduleDays>p{margin:.6rem 0;font-size:.8rem}
 </style></head><body><main>
 <header class="hub-header"><h1>GRIPS Study Hub</h1><p class="institution">National Graduate Institute for Policy Studies</p><p class="program">Macroeconomic Policy Program: Master of Public Economics</p></header>
 <nav aria-label="Sections"><a href="#calendar">Calendar</a><a href="#tracker">Task tracker</a><a href="#materials">Study Library</a><a href="#schedule">Class schedule</a></nav>
@@ -55,7 +56,7 @@ main{max-width:1280px}.dashboard-top,.dashboard-bottom{display:grid;grid-templat
 <label class="field">Course <select name="course" class="courses"></select></label>
 <label class="field wide">Link (optional) <input type="url" name="url" maxlength="1500" placeholder="https://…"></label>
 <label class="field wide">Notes (optional) <textarea name="note" maxlength="10000" rows="2" placeholder="Paste a summary or add a study note"></textarea></label></div>
-<button class="primary" id="materialSave">Save material</button> <button type="button" id="materialCancel" hidden>Cancel edit</button></form></details></section><section class="panel" id="schedule"><details id="scheduleDisclosure" open><summary class="section-summary">Class schedule</summary><p id="scheduleLabel" class="muted">Weekly timetable · Tokyo time</p><div id="scheduleDays" class="schedule-days"></div><button id="clearSchedule" type="button" hidden>Remove saved timetable</button></details></section></div>
+<button class="primary" id="materialSave">Save material</button> <button type="button" id="materialCancel" hidden>Cancel edit</button></form></details></section><section class="panel" id="schedule"><h2>Class schedule</h2><div id="scheduleTerms" class="status-filters schedule-terms" role="group" aria-label="Class schedule term"></div><p id="scheduleLabel" class="muted">Weekly timetable · Tokyo time</p><div id="scheduleDays" class="schedule-days"></div><button id="clearSchedule" type="button" hidden>Remove saved timetable</button></section></div>
 <footer><details class="panel"><summary>Backup &amp; restore</summary><p class="muted">Backups can contain private tasks and links. Keep them somewhere private. Import merges personal entries and restores the published task status from your backup.</p><button id="backup">Download backup</button> <label class="field" style="margin-top:.6rem">Import backup <input id="restore" type="file" accept=".json,application/json"></label></details><p class="storage-note"><strong>Browser storage:</strong> the published Fall II schedule, homework, presentation, finals and built-in reviewers are visible on every device. Task edits, completion status and materials you add stay in this browser. They don’t sync to GitHub, Google Calendar, or other devices. Use Backup to move or save a copy.</p></footer>
 </main><script>
 'use strict';
@@ -138,11 +139,22 @@ return days===0?{label:event?'Today':'Due today',tone:'soon'}:days===1?{label:ev
 function closeTaskMenus(except){document.querySelectorAll('.task-menu[open]').forEach(menu=>{if(menu!==except)menu.open=false})}
 function showTaskForm(show){$('taskFormWrap').hidden=!show;$('addTask').setAttribute('aria-expanded',String(show));$('addTask').textContent=show?'− Close':'+ Add task'}
 function bindTaskFilter(id,assign){$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;assign(b.dataset.filter);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('tasks').scrollTop=0;render()})}
+let selectedScheduleTerm='Fall Session II';
+function scheduleTermKey(term){return academicTerms.find(t=>term===t.label||term.startsWith(t.label+' ·')||term.startsWith(t.label+' '))?.label||term}
 function renderSchedule(){
-const target=$('scheduleDays'), local=state.schedule, schedule=local&&!/^Fall Session II(?: · 2026)?$/.test(local.term)?local:publicSchedule;target.replaceChildren();
-$('scheduleLabel').textContent=schedule?schedule.term+' · Weekly timetable (JST)':'Weekly timetable · Tokyo time';
-$('clearSchedule').hidden=!local;
-if(!schedule){empty(target,'No timetable saved in this browser. Open your schedule setup link to add one.');return}
+const target=$('scheduleDays'), local=state.schedule, localTerm=local?scheduleTermKey(local.term):'';
+const schedules=new Map([['Fall Session I',null],['Fall Session II',publicSchedule]]);
+if(local&&localTerm!=='Fall Session II')schedules.set(localTerm,local);
+const termTabs=$('scheduleTerms');termTabs.replaceChildren();
+for(const term of schedules.keys()){
+ const name=term.replace('Fall Session ','Fall '), b=button(name,()=>{selectedScheduleTerm=term;renderSchedule();const active=termTabs.querySelector('[aria-pressed="true"]');if(active)active.focus()});
+ b.setAttribute('aria-pressed',String(term===selectedScheduleTerm));termTabs.append(b);
+}
+if(!schedules.has(selectedScheduleTerm))selectedScheduleTerm='Fall Session II';
+const schedule=schedules.get(selectedScheduleTerm);target.replaceChildren();
+$('scheduleLabel').textContent=selectedScheduleTerm+' · Weekly timetable (JST)';
+$('clearSchedule').hidden=!(local&&localTerm===selectedScheduleTerm&&localTerm!=='Fall Session II');
+if(!schedule){empty(target,'Fall Session I timetable has not been added yet.','muted');return}
 const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3)), clock=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const days=week.map((name,day)=>({name,blocks:schedule.blocks.filter(b=>b.day===day)})).filter(d=>d.blocks.length);
 const start=Math.min(...schedule.blocks.map(b=>minutes(b.start))), end=Math.max(...schedule.blocks.map(b=>minutes(b.end)));
